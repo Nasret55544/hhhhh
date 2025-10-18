@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baptist Hill Missionary Baptist Church</title>
+    <style>
+        :root {
+            --primary-color: #1e5f74;
+            --primary-dark: #163f4b;
+            --secondary-color: #f9a620;
+            --secondary-muted: rgba(249, 166, 32, 0.1);
+            --background-color: #f9f9fb;
+            --text-color: #1f1f3d;
+            --text-light: #5a5a7a;
+            --accent-color: #bbd8b3;
+            --accent-deep: #7fa276;
+            --pure-white: #ffffff;
+            --overlay-dark: rgba(10, 25, 47, 0.75);
+            --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 25px 50px rgba(0, 0, 0, 0.12);
+            --shadow-heavy: 0 35px 70px rgba(0, 0, 0, 0.18);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            --transition-slow: all 0.6s ease;
+            --transition-fast: all 0.3s ease;
+            --max-width: 1200px;
+            --hero-height: 92vh;
+            --heading-font: 'Playfair Display', 'Times New Roman', serif;
+            --body-font: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--heading-font);
+            color: var(--primary-dark);
+            line-height: 1.3;
+        }
+
+        p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .page-wrapper {
+            position: relative;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(30, 95, 116, 0.15);
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--pure-white);
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .logo-text span:first-child {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        .logo-text span:last-child {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            position: relative;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.4rem;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-color);
+            color: var(--pure-white);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-fast);
+        }
+
+        .menu-toggle:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: var(--hero-height);
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            align-items: center;
+            padding: 9rem 2.5rem 6rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(30, 95, 116, 0.85), rgba(30, 95, 116, 0.45)), url('https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--pure-white);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(10, 25, 47, 0.65) 0%, rgba(10, 25, 47, 0.35) 60%, rgba(10, 25, 47, 0.1) 100%);
+        }
+
+        .hero-content {
+            grid-column: span 7;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .hero-subtitle {
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-title {
+            font-size: clamp(2.6rem, 4vw, 4.5rem);
+            margin-bottom: 1.25rem;
+            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 620px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .btn {
+            padding: 0.95rem 2.75rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--pure-white);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--pure-white);
+        }
+
+        .hero-visual {
+            grid-column: span 5;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card {
+            position: relative;
+            max-width: 420px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-card::after {
+            content: "Faith. Family. Future.";
+            position: absolute;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            background: rgba(30, 95, 116, 0.85);
+            color: var(--pure-white);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .section {
+            padding: 6rem 2.5rem;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: var(--pure-white);
+        }
+
+        .section:nth-child(odd) {
+            background: var(--background-color);
+        }
+
+        .section .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        .section-label {
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .section-title {
+            font-size: clamp(2.3rem, 3vw, 3rem);
+            max-width: 640px;
+        }
+
+        .section-subtitle {
+            max-width: 720px;
+            color: var(--text-light);
+        }
+
+        .accent-line {
+            width: 90px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-deep));
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+
+        .about-content {
+            grid-column: span 7;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .about-highlight {
+            background: var(--pure-white);
+            padding: 1.75rem 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-highlight strong {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .about-highlight p {
+            margin-bottom: 0.75rem;
+        }
+
+        .about-visual {
+            grid-column: span 5;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            min-height: 240px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: "A Beacon of Hope";
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(249, 166, 32, 0.85);
+            color: var(--primary-dark);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--pure-white);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .value-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(30, 95, 116, 0.1), transparent 65%);
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .value-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: var(--secondary-muted);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 1.5rem;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(30, 95, 116, 0.2);
+        }
+
+        .timeline-item {
+            margin-bottom: 2.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -2.12rem;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--pure-white);
+            border: 3px solid var(--secondary-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.08em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .service-card {
+            background: var(--pure-white);
+            padding: 2.2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .schedule-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--secondary-muted);
+            border-radius: var(--radius-sm);
+            color: var(--primary-dark);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .ministries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .ministry-card {
+            background: var(--pure-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ministry-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .ministry-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-fast);
+        }
+
+        .ministry-card:hover .ministry-image img {
+            transform: scale(1.05);
+        }
+
+        .ministry-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pill {
+            display: inline-flex;
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            background: var(--secondary-muted);
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .events-section {
+            background: linear-gradient(135deg, rgba(191, 220, 197, 0.35), rgba(30, 95, 116, 0.12));
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .events-intro {
+            grid-column: span 5;
+            background: var(--pure-white);
+            padding: 2.4rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .events-list {
+            grid-column: span 7;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            background: var(--pure-white);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .event-date {
+            width: 90px;
+            height: 90px;
+            border-radius: 16px;
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+        }
+
+        .event-date span {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .event-date small {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .event-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .event-content h3 {
+            font-size: 1.35rem;
+        }
+
+        .community-highlights {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-md);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .highlight-card strong {
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .leader-card {
+            background: var(--pure-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .leader-photo {
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .leader-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-fast);
+        }
+
+        .leader-card:hover .leader-photo img {
+            transform: scale(1.06);
+        }
+
+        .leader-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .leader-info h3 {
+            font-size: 1.3rem;
+        }
+
+        .leader-role {
+            font-size: 0.85rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .contact-section {
+            background: var(--pure-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .contact-card {
+            grid-column: span 5;
+            background: linear-gradient(135deg, rgba(30, 95, 116, 0.9), rgba(30, 95, 116, 0.7));
+            color: var(--pure-white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .contact-card h3 {
+            color: var(--pure-white);
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+        }
+
+        .contact-value {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-value strong {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.15rem;
+        }
+
+        .map-wrapper {
+            grid-column: span 7;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 440px;
+            border: none;
+        }
+
+        .map-overlay {
+            position: relative;
+            padding: 2rem;
+            background: var(--pure-white);
+        }
+
+        .map-overlay h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2.5rem 2.5rem;
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .footer h3 {
+            color: var(--pure-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .footer-links,
+        .footer-contact,
+        .footer-visit {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .floating-verse {
+            position: absolute;
+            right: 5vw;
+            bottom: 10vh;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: var(--radius-md);
+            padding: 1.4rem 1.75rem;
+            max-width: 320px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .floating-verse blockquote {
+            font-style: italic;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+
+        .floating-verse cite {
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            left: 50%;
+            bottom: 3rem;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+        }
+
+        .scroll-indicator span {
+            width: 32px;
+            height: 52px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            display: flex;
+            justify-content: center;
+            padding: 8px 0;
+        }
+
+        .scroll-indicator span::after {
+            content: "";
+            width: 6px;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.8);
+            animation: scroll-wheel 2s infinite;
+        }
+
+        @keyframes scroll-wheel {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            40% {
+                transform: translateY(10px);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(18px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(18px);
+                opacity: 0;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid-gallery {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-gallery div {
+            position: relative;
+            padding-top: 70%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .grid-gallery div::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(30, 95, 116, 0.35));
+        }
+
+        .grid-gallery div img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--pure-white);
+            padding: 2rem 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 2.4rem;
+            color: var(--primary-dark);
+        }
+
+        .stat-card span {
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .prayer-section {
+            background: linear-gradient(135deg, rgba(30, 95, 116, 0.12), rgba(255, 255, 255, 0.85));
+        }
+
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .prayer-content {
+            grid-column: span 6;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .prayer-card {
+            grid-column: span 6;
+            background: var(--pure-white);
+            padding: 2.4rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .prayer-card textarea {
+            width: 100%;
+            min-height: 140px;
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            border: 1px solid rgba(30, 95, 116, 0.15);
+            font-family: var(--body-font);
+            resize: vertical;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .prayer-card button {
+            align-self: flex-start;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-fast);
+            z-index: 1200;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .floating-contact {
+            position: fixed;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 1100;
+        }
+
+        .floating-contact a {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--pure-white);
+            display: grid;
+            place-items: center;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-fast);
+        }
+
+        .floating-contact a:hover {
+            transform: translateX(-3px);
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+        }
+
+        .navigation-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .navigation-overlay.active {
+            display: flex;
+        }
+
+        .navigation-overlay ul {
+            background: var(--pure-white);
+            padding: 3rem 4rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .navigation-overlay ul a {
+            font-size: 1.2rem;
+            letter-spacing: 0.08em;
+            color: var(--primary-dark);
+        }
+
+        .story-section {
+            background: var(--pure-white);
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .story-image {
+            grid-column: span 5;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            grid-column: span 7;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quote {
+            padding: 1.5rem 2rem;
+            background: var(--secondary-muted);
+            border-left: 4px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            font-style: italic;
+        }
+
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(30, 95, 116, 0.85), rgba(30, 95, 116, 0.65));
+            color: var(--pure-white);
+        }
+
+        .newsletter-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+            padding: 4rem 0;
+        }
+
+        .newsletter-info {
+            grid-column: span 7;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-info h2 {
+            color: var(--pure-white);
+        }
+
+        .newsletter-form {
+            grid-column: span 5;
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1.6rem;
+            border: none;
+            background: var(--secondary-color);
+            color: var(--primary-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mdrla {
+            background: var(--pure-white);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            gap: 0.75rem;
+            align-items: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mdrla span {
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                grid-template-columns: repeat(1, 1fr);
+                padding: 8rem 2rem 4rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                grid-column: span 1;
+                align-items: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                grid-column: span 1;
+            }
+
+            .floating-verse {
+                display: none;
+            }
+
+            .about-grid,
+            .events-grid,
+            .prayer-grid,
+            .story-grid,
+            .contact-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .about-content,
+            .about-visual,
+            .events-intro,
+            .events-list,
+            .prayer-content,
+            .prayer-card,
+            .story-content,
+            .story-image,
+            .contact-card,
+            .map-wrapper {
+                grid-column: span 1;
+            }
+
+            .newsletter-container {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .floating-contact {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .grid-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .events-intro {
+                order: 2;
+            }
+
+            .events-list {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .hero-title {
+                font-size: 2.55rem;
+            }
+
+            .hero-description {
+                font-size: 1.05rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .events-grid,
+            .services-grid,
+            .ministries-grid,
+            .leadership-grid,
+            .impact-stats {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .grid-gallery {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navigation-overlay" id="mobileMenu" aria-hidden="true">
+            <ul>
+                <li><a href="#hero" data-nav-link>Home</a></li>
+                <li><a href="#about" data-nav-link>About</a></li>
+                <li><a href="#mission" data-nav-link>Mission</a></li>
+                <li><a href="#services" data-nav-link>Services</a></li>
+                <li><a href="#ministries" data-nav-link>Ministries</a></li>
+                <li><a href="#community" data-nav-link>Community</a></li>
+                <li><a href="#leadership" data-nav-link>Leadership</a></li>
+                <li><a href="#contact" data-nav-link>Contact</a></li>
+            </ul>
+        </div>
+        <header>
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">BH</div>
+                    <div class="logo-text">
+                        <span>Baptist Hill</span>
+                        <span>Missionary Baptist Church</span>
+                    </div>
+                </div>
+                <nav>
+                    <div class="nav-links">
+                        <a href="#hero" class="active" data-nav-link>Home</a>
+                        <a href="#about" data-nav-link>About</a>
+                        <a href="#mission" data-nav-link>Mission</a>
+                        <a href="#services" data-nav-link>Services</a>
+                        <a href="#ministries" data-nav-link>Ministries</a>
+                        <a href="#community" data-nav-link>Community</a>
+                        <a href="#leadership" data-nav-link>Leadership</a>
+                        <a href="#contact" data-nav-link>Contact</a>
+                    </div>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">≡</button>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="hero" id="hero">
+                <div class="hero-content fade-up" data-observe>
+                    <span class="hero-subtitle">A WELCOMING CHURCH FAMILY</span>
+                    <h1 class="hero-title">Baptist Hill Missionary Baptist Church</h1>
+                    <p class="hero-description">
+                        Rooted in faith, growing in love, and reaching out with grace, Baptist Hill Missionary Baptist Church is a home for every heart seeking community, hope, and purposeful worship. We invite you to journey with us as we celebrate the transformative power of Christ in our city and beyond.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#services">Plan Your Visit</a>
+                        <a class="btn btn-outline" href="#about">Discover Our Story</a>
+                    </div>
+                    <div class="mdrla">
+                        <span>MDLRA</span>
+                        <strong>800796246</strong>
+                    </div>
+                </div>
+                <div class="hero-visual fade-up" data-observe>
+                    <div class="hero-card">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="Sunlight entering a church sanctuary">
+                    </div>
+                </div>
+                <div class="floating-verse fade-up" data-observe>
+                    <blockquote>
+                        "For where two or three gather in my name, there am I with them."
+                    </blockquote>
+                    <cite>Matthew 18:20</cite>
+                </div>
+                <div class="scroll-indicator">
+                    <span></span>
+                    <small>Scroll</small>
+                </div>
+            </section>
+            <section class="section" id="about">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">About Us</span>
+                        <h2 class="section-title">A Heritage of Faith, A Future Filled with Hope</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Since its earliest days, Baptist Hill Missionary Baptist Church has stood as a vibrant testimony to God's enduring love. From humble beginnings to a thriving congregation, we have remained dedicated to creating a spiritual home that nurtures hearts, elevates minds, and empowers families to live out the Gospel in everyday life.
+                        </p>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-content fade-up" data-observe>
+                            <p>
+                                Our church was founded with a simple yet profound vision: to be a beacon of light in our community, bringing people closer to Jesus Christ through meaningful worship, transformative teaching, and compassionate service. Over the decades, Baptist Hill has grown into a multi-generational congregation where faith is celebrated, relationships are strengthened, and togetherness is cherished.
+                            </p>
+                            <p>
+                                We believe that the Church is not merely a building, but a living, breathing community of believers. Through rich traditions, Spirit-filled worship, and a heart for outreach, we embrace each person who walks through our doors. We are committed to honoring our history while boldly stepping into the future, guided by grace and united in purpose.
+                            </p>
+                            <div class="about-highlight">
+                                <strong>Our Identity</strong>
+                                <p>
+                                    We are a Christ-centered church that values diversity, fosters spiritual growth, and embraces service as ministry. With Bblythe Alice providing thoughtful leadership and connection, our church family is dedicated to walking alongside children, youth, adults, and seniors in every season of life.
+                                </p>
+                                <p>
+                                    As part of the wider Baptist tradition, we are rooted in Scripture, engaged in prayer, and passionate about equipping disciples who carry the love of Christ into the world.
+                                </p>
+                            </div>
+                            <div class="timeline fade-up" data-observe>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1954</div>
+                                    <p>
+                                        The church is founded by a small group of believers committed to sharing the Gospel and serving families in the Baptist Hill community. Worship gatherings begin in a modest wooden structure surrounded by rolling hills and faithful hearts.
+                                    </p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1978</div>
+                                    <p>
+                                        With growing ministries and expanding outreach, a new sanctuary is dedicated, reflecting the congregation's devotion to excellence in worship and hospitality. Sunday school classrooms and fellowship spaces are added to nurture disciples of all ages.
+                                    </p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">1996</div>
+                                    <p>
+                                        Baptist Hill launches a community care initiative, partnering with local organizations to address food insecurity, educational support, and family resources. The program becomes a vital bridge between the church and the surrounding neighborhoods.
+                                    </p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">2015</div>
+                                    <p>
+                                        Embracing a renewed vision for the future, the church modernizes its worship experience with innovative media, dynamic preaching, and a vibrant music ministry, inviting a new generation to experience the presence of God.
+                                    </p>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-year">Today</div>
+                                    <p>
+                                        With eyes on Christ and hearts for people, Baptist Hill Missionary Baptist Church continues to transform lives, champion justice, cultivate compassion, and celebrate the unstoppable hope of the Gospel.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-visual fade-up" data-observe>
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1499651681375-8afc5a4db253?auto=format&fit=crop&w=900&q=80" alt="Congregation worshipping together">
+                            </div>
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1498551172505-8ee7ad69f235?auto=format&fit=crop&w=900&q=80" alt="Children studying the Bible">
+                            </div>
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Community volunteers serving meals">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="mission">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Mission & Values</span>
+                        <h2 class="section-title">Living Out the Gospel with Courage, Compassion, and Joy</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            We are committed to being a church that reflects Christ's heart at every level—from our worship gatherings to the way we serve one another and the broader community. Our mission is to equip believers, love our neighbors, and foster flourishing in every generation.
+                        </p>
+                    </div>
+                    <div class="mission-values">
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">✝</div>
+                            <h3>Christ-Centered Worship</h3>
+                            <p>
+                                Every service, song, and sermon is designed to exalt Jesus Christ. Our worship gatherings blend traditional hymns with contemporary praise, inviting the congregation into authentic, Spirit-led encounters with God.
+                            </p>
+                        </div>
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">🤝</div>
+                            <h3>Community Care</h3>
+                            <p>
+                                We are devoted to meeting the spiritual and practical needs of our neighbors. From mentoring youth to providing essential resources, we actively pursue justice, mercy, and kindness within our city.
+                            </p>
+                        </div>
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">📖</div>
+                            <h3>Discipleship</h3>
+                            <p>
+                                Through Bible study groups, prayer gatherings, and spiritual formation opportunities, we equip believers to grow deeper in their faith, develop leadership skills, and live out their God-given calling.
+                            </p>
+                        </div>
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">🌍</div>
+                            <h3>Global Impact</h3>
+                            <p>
+                                Our heart extends beyond our walls. We support missionaries, champion mission trips, and invest in global initiatives that bring hope, healing, and the message of Christ to the nations.
+                            </p>
+                        </div>
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">🎶</div>
+                            <h3>Creative Expression</h3>
+                            <p>
+                                We encourage worship through the arts—music, visual art, dance, and storytelling. Creative expression opens doors for people of all ages to encounter God in life-changing ways.
+                            </p>
+                        </div>
+                        <div class="value-card fade-up" data-observe>
+                            <div class="value-icon">💡</div>
+                            <h3>Future-Focused Vision</h3>
+                            <p>
+                                We invest in emerging leaders, empowering them to dream boldly and innovate faithfully. Together, we pursue a future where the church remains relevant, compassionate, and transformative.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="impact-stats">
+                        <div class="stat-card fade-up" data-observe>
+                            <strong>65+</strong>
+                            <span>Years of Ministry</span>
+                            <p>
+                                From early beginnings to the present, our church has faithfully served multiple generations, standing firm in Gospel truth while embracing fresh opportunities to share hope.
+                            </p>
+                        </div>
+                        <div class="stat-card fade-up" data-observe>
+                            <strong>1200</strong>
+                            <span>Lives Impacted Annually</span>
+                            <p>
+                                Through worship gatherings, outreach initiatives, and relational community, we connect with hundreds of families every year, providing encouragement and support.
+                            </p>
+                        </div>
+                        <div class="stat-card fade-up" data-observe>
+                            <strong>35</strong>
+                            <span>Community Partners</span>
+                            <p>
+                                We collaborate with schools, nonprofits, and local ministries to bring practical resources, mentorship, and spiritual care to our neighborhoods.
+                            </p>
+                        </div>
+                        <div class="stat-card fade-up" data-observe>
+                            <strong>24</strong>
+                            <span>Ministry Teams</span>
+                            <p>
+                                Volunteers serve faithfully in ministries ranging from hospitality and prayer to media, youth, and missions, ensuring that every person finds a place to serve and belong.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="services">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Worship Gatherings</span>
+                        <h2 class="section-title">Come Worship with Us</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Each service is crafted to create space for meaningful encounters with God, heartfelt community, and opportunities to grow. Whether you are new to faith or seeking a fresh start, we welcome you with open arms.
+                        </p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card fade-up" data-observe>
+                            <h3>Sunday Worship Experience</h3>
+                            <p>
+                                Gather with us every Sunday morning as we lift our voices, open the Word, and encounter the presence of God together. Our services blend traditional warmth with modern energy.
+                            </p>
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <span>Morning Prayer Gathering</span>
+                                    <span>8:30 AM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Discipleship Classes</span>
+                                    <span>9:15 AM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Worship Service</span>
+                                    <span>10:30 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-card fade-up" data-observe>
+                            <h3>Midweek Revival Night</h3>
+                            <p>
+                                Recharge your spirit every Wednesday evening with a powerful midweek service centered on prayer, teaching, and worship. Experience renewal, fellowship, and strength for the rest of the week.
+                            </p>
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <span>Family Meal</span>
+                                    <span>6:00 PM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Youth Gathering</span>
+                                    <span>6:30 PM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Prayer & Worship</span>
+                                    <span>7:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-card fade-up" data-observe>
+                            <h3>Prayer & Care Ministry</h3>
+                            <p>
+                                We believe in the power of prayer. Join us for intentional times of intercession, healing prayer, and pastoral care. Our prayer teams are here to support you and your loved ones.
+                            </p>
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <span>Morning Intercession</span>
+                                    <span>Mondays 7:00 AM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Virtual Prayer Room</span>
+                                    <span>Fridays 8:00 PM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Pastoral Counseling</span>
+                                    <span>By Appointment</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-card fade-up" data-observe>
+                            <h3>Seasonal Celebrations</h3>
+                            <p>
+                                Throughout the year, we host seasonal worship events including Easter Sunrise Service, Advent at Baptist Hill, Summer Revival Week, and Harvest Festival—each designed to celebrate God's faithfulness.
+                            </p>
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <span>Easter Sunrise</span>
+                                    <span>April 9 • 6:15 AM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>Harvest Festival</span>
+                                    <span>October 21 • 4:00 PM</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span>New Year Covenant</span>
+                                    <span>December 31 • 10:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="ministries">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Ministries</span>
+                        <h2 class="section-title">Ministries that Equip, Empower, and Encourage</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Every ministry at Baptist Hill is designed to help people encounter Jesus, grow in faith, and build strong relationships. Whether you are a child, student, adult, or senior, there is a place for you to serve and be served.
+                        </p>
+                    </div>
+                    <div class="ministries-grid">
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1485322551133-3a4c27a9d925?auto=format&fit=crop&w=900&q=80" alt="Children studying scripture together">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Kids</span>
+                                <h3>FaithBuilders Kids</h3>
+                                <p>
+                                    Our children's ministry is a joyful space where kids discover God's love through interactive Bible stories, hands-on worship, and compassionate mentors. We are committed to creating safe, creative, and engaging environments.
+                                </p>
+                                <ul>
+                                    <li>Sunday KidZone Worship • 10:30 AM</li>
+                                    <li>Weeknight Kids Choir • Wednesdays 6:30 PM</li>
+                                    <li>Summer Adventure Camp • July</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80" alt="Teenagers praying together">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Students</span>
+                                <h3>Ignite Student Ministries</h3>
+                                <p>
+                                    Ignite is a dynamic community for middle and high school students. Through worship nights, mentoring circles, and service projects, we empower youth to lead boldly, love deeply, and navigate life with wisdom and faith.
+                                </p>
+                                <ul>
+                                    <li>Ignite Nights • Wednesdays 7:00 PM</li>
+                                    <li>Student Leadership Lab • Monthly Sundays</li>
+                                    <li>Mission Trip: Summer 2024</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=900&q=80" alt="Adults studying the Bible together">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Adults</span>
+                                <h3>Life Groups</h3>
+                                <p>
+                                    Life Groups provide a place for adults to grow through study, prayer, and mutual encouragement. Groups meet both in-person and online, offering flexibility for every stage of life and schedule.
+                                </p>
+                                <ul>
+                                    <li>Weekly Groups Across the City</li>
+                                    <li>Men of Valor Breakfast • 1st Saturdays</li>
+                                    <li>Women of Grace Gathering • 3rd Thursdays</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1533000971552-6a962ff0b9f1?auto=format&fit=crop&w=900&q=80" alt="Worship band performing on stage">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Worship</span>
+                                <h3>Worship & Creative Arts</h3>
+                                <p>
+                                    Our worship and creative arts teams strive for excellence with humility. From choir and band to production and storytelling, we invite artists to use their gifts to inspire worshippers and exalt Christ.
+                                </p>
+                                <ul>
+                                    <li>Worship Team Rehearsal • Thursdays 7:00 PM</li>
+                                    <li>Creative Arts Collective • Monthly</li>
+                                    <li>Seasonal Worship Workshops</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1530026186672-1c925ad0a816?auto=format&fit=crop&w=900&q=80" alt="Volunteers handing out food to community members">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Outreach</span>
+                                <h3>Compassion Collective</h3>
+                                <p>
+                                    Our Compassion Collective extends hope beyond the church walls through food distribution, school partnerships, housing support, and counseling resources. We believe love in action transforms cities.
+                                </p>
+                                <ul>
+                                    <li>Monthly Mobile Food Pantry</li>
+                                    <li>Back-to-School Supply Drive</li>
+                                    <li>Community Counseling Support</li>
+                                </ul>
+                            </div>
+                        </article>
+                        <article class="ministry-card fade-up" data-observe>
+                            <div class="ministry-image">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Senior adults enjoying fellowship">
+                            </div>
+                            <div class="ministry-content">
+                                <span class="pill">Seniors</span>
+                                <h3>Golden Horizons</h3>
+                                <p>
+                                    Golden Horizons offers connection, encouragement, and purposeful service opportunities for adults 60 and older. We value the wisdom and legacy of our elders as they continue to lead and mentor the next generation.
+                                </p>
+                                <ul>
+                                    <li>Prime Timers Fellowship • Tuesdays 11:00 AM</li>
+                                    <li>Legacy Storytelling Workshops</li>
+                                    <li>Prayer Shawl Ministry</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="grid-gallery fade-up" data-observe>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb8?auto=format&fit=crop&w=900&q=80" alt="Hands lifted in worship">
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Smiling church members">
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1496284045406-d3e0b918d7ba?auto=format&fit=crop&w=900&q=80" alt="Children playing outside the church">
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&fit=crop&w=900&q=80" alt="Musician playing piano during worship">
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1504595403659-9088ce801e29?auto=format&fit=crop&w=900&q=80" alt="Youth group serving the community">
+                        </div>
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Volunteers packing supplies">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section events-section" id="community">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Community & Events</span>
+                        <h2 class="section-title">Serving Our City with Open Hands and Open Hearts</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Baptist Hill Missionary Baptist Church is dedicated to being present, active, and compassionate in our community. We believe church should extend beyond Sunday, becoming a tangible sign of God's love through continual outreach and meaningful events.
+                        </p>
+                    </div>
+                    <div class="events-grid">
+                        <div class="events-intro fade-up" data-observe>
+                            <h3>A Movement of Compassion</h3>
+                            <p>
+                                Our community initiatives are designed to provide tangible support while pointing people to the hope of the Gospel. Through ongoing partnerships, strategic events, and day-to-day acts of kindness, we meet needs, build bridges, and celebrate lives transformed by Christ.
+                            </p>
+                            <p>
+                                Whether distributing meals, hosting educational workshops, or mentoring students, our goal remains the same: to love our neighbors as ourselves and to shine the light of Jesus in every district across the city.
+                            </p>
+                            <div class="highlight-card">
+                                <strong>Impact Focus</strong>
+                                <p>
+                                    Each quarter we highlight a unique outreach: hunger relief, education, housing support, and wellness initiatives. Join us in making a practical difference and see how God multiplies our collective efforts.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="events-list fade-up" data-observe>
+                            <article class="event-card">
+                                <div class="event-date">
+                                    <span>28</span>
+                                    <small>JAN</small>
+                                </div>
+                                <div class="event-content">
+                                    <h3>Community Food Distribution</h3>
+                                    <p>
+                                        Join volunteers as we provide fresh groceries, warm meals, and wellness resources to families in need. Training is provided on-site. Let's ensure no family feels alone this winter season.
+                                    </p>
+                                    <p>
+                                        <strong>Time:</strong> 9:00 AM – 1:00 PM • <strong>Location:</strong> Baptist Hill Outreach Center
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="event-card">
+                                <div class="event-date">
+                                    <span>12</span>
+                                    <small>FEB</small>
+                                </div>
+                                <div class="event-content">
+                                    <h3>Faith & Wellness Expo</h3>
+                                    <p>
+                                        Experience a day of health screenings, fitness classes, mental health workshops, and family resources. Community partners will be on-site to provide guidance and connect attendees with ongoing support.
+                                    </p>
+                                    <p>
+                                        <strong>Time:</strong> 10:00 AM – 4:00 PM • <strong>Location:</strong> Fellowship Hall & Courtyard
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="event-card">
+                                <div class="event-date">
+                                    <span>22</span>
+                                    <small>MAR</small>
+                                </div>
+                                <div class="event-content">
+                                    <h3>Neighborhood Prayer Walk</h3>
+                                    <p>
+                                        We believe in covering our city with prayer. Join prayer teams as we walk through neighborhoods, speak blessings, listen to stories, and offer hope to those we meet.
+                                    </p>
+                                    <p>
+                                        <strong>Time:</strong> 6:00 PM • <strong>Location:</strong> Meet at Baptist Hill Main Entrance
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="event-card">
+                                <div class="event-date">
+                                    <span>09</span>
+                                    <small>APR</small>
+                                </div>
+                                <div class="event-content">
+                                    <h3>Easter Sunrise Celebration</h3>
+                                    <p>
+                                        Celebrate the resurrection with a beautiful outdoor sunrise service followed by breakfast, baptisms, and family activities. Invite friends to experience this unforgettable morning.
+                                    </p>
+                                    <p>
+                                        <strong>Time:</strong> 6:15 AM • <strong>Location:</strong> Baptist Hill Prayer Garden
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="community-highlights">
+                        <div class="highlight-card fade-up" data-observe>
+                            <strong>Transforming Homes</strong>
+                            <p>
+                                Through our Home Renewal Initiative, we have renovated bedrooms, updated kitchens, and refreshed community centers for families experiencing crisis. Each renovation is paired with intentional mentorship and pastoral care.
+                            </p>
+                        </div>
+                        <div class="highlight-card fade-up" data-observe>
+                            <strong>Elevating Education</strong>
+                            <p>
+                                Our tutors invest in students through after-school programs, scholarships, and college readiness workshops. We celebrate every milestone as children discover their potential and pursue their dreams.
+                            </p>
+                        </div>
+                        <div class="highlight-card fade-up" data-observe>
+                            <strong>Restoring Relationships</strong>
+                            <p>
+                                Through marriage support, counseling, and parenting classes, we strengthen family bonds. Couples find guidance, single parents receive encouragement, and families experience wholeness.
+                            </p>
+                        </div>
+                        <div class="highlight-card fade-up" data-observe>
+                            <strong>Mobilizing Volunteers</strong>
+                            <p>
+                                We equip volunteers with training and resources to serve confidently. From event logistics to pastoral care, every volunteer is an essential part of our mission to love our city well.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section story-section">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Stories</span>
+                        <h2 class="section-title">Testimonies of Grace and Transformation</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Every testimony reflects the goodness of God and the power of community. Discover how lives are being renewed, families strengthened, and hearts healed through the work of Christ at Baptist Hill.
+                        </p>
+                    </div>
+                    <div class="story-grid">
+                        <div class="story-image fade-up" data-observe>
+                            <img src="https://images.unsplash.com/photo-1511168397105-4de529c31896?auto=format&fit=crop&w=900&q=80" alt="Family praying together">
+                        </div>
+                        <div class="story-content fade-up" data-observe>
+                            <h3>Finding Home, Discovering Purpose</h3>
+                            <p>
+                                "When our family moved to the area, we longed for a place where faith and community intersected. From the first Sunday, we were embraced with warmth. Our children thrived in FaithBuilders Kids, while Life Groups became a lifeline during challenging seasons. Baptist Hill has become more than a church—it's our spiritual family." — The Martinez Family
+                            </p>
+                            <div class="quote">
+                                "The message of hope we hear every week is transforming the way we see our world. Baptist Hill is a place where brokenness meets healing, and where joy is found in the presence of God."
+                            </div>
+                            <p>
+                                Stories like these inspire us to keep offering spaces where people can encounter Jesus, experience healing, and live out their God-given calling with confidence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section prayer-section">
+                <div class="container">
+                    <div class="prayer-grid">
+                        <div class="prayer-content fade-up" data-observe>
+                            <span class="section-label">Prayer & Care</span>
+                            <h2 class="section-title">We Stand with You in Prayer</h2>
+                            <div class="accent-line"></div>
+                            <p>
+                                Prayer is foundational at Baptist Hill. Whether celebrating a breakthrough or navigating a difficult season, our prayer teams are ready to stand with you. Share your prayer need, and our intercessors will faithfully lift your request before the Lord.
+                            </p>
+                            <p>
+                                We also offer pastoral counseling, hospital visitation, and care support for those walking through grief, recovery, or transition. You are not alone—there is a community here to walk with you every step of the way.
+                            </p>
+                        </div>
+                        <div class="prayer-card fade-up" data-observe>
+                            <h3>Submit a Prayer Request</h3>
+                            <p>
+                                Use the form below to share your request. Our team will respond with encouragement and scripture-based support. Confidentiality is respected for every submission.
+                            </p>
+                            <label for="prayerRequest">Your Prayer</label>
+                            <textarea id="prayerRequest" placeholder="Share how we can pray for you..."></textarea>
+                            <button class="btn btn-primary" type="button">Send Prayer Request</button>
+                            <small>"The prayer of a righteous person is powerful and effective." — James 5:16</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section" id="leadership">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Leadership</span>
+                        <h2 class="section-title">Guided by Servant Leaders Rooted in Christ</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Our leadership team is dedicated to shepherding the church with wisdom, integrity, and compassion. Together, they cultivate a culture of discipleship, innovation, and loving service.
+                        </p>
+                    </div>
+                    <div class="leadership-grid">
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=900&q=80" alt="Photo of Senior Pastor">
+                            </div>
+                            <div class="leader-info">
+                                <h3>Rev. Jonathan Mercer</h3>
+                                <span class="leader-role">Senior Pastor</span>
+                                <p>
+                                    Pastor Mercer brings over 20 years of ministry experience, blending passionate preaching with visionary leadership. His heart burns for unity, spiritual renewal, and equipping people to live on mission every day.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Photo of Executive Director">
+                            </div>
+                            <div class="leader-info">
+                                <h3>Bblythe Alice</h3>
+                                <span class="leader-role">Executive Director</span>
+                                <p>
+                                    Bblythe Alice oversees operations, partnerships, and ministry development. With a heart for hospitality and organization, she ensures every member and guest experiences grace-filled excellence.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80" alt="Photo of Worship Pastor">
+                            </div>
+                            <div class="leader-info">
+                                <h3>David Thompson</h3>
+                                <span class="leader-role">Worship Pastor</span>
+                                <p>
+                                    David leads worship with authenticity and creativity, cultivating a team of musicians and artists who point our church to Jesus every week through uplifting praise and reflective worship moments.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Photo of Community Pastor">
+                            </div>
+                            <div class="leader-info">
+                                <h3>Michelle Parker</h3>
+                                <span class="leader-role">Community Pastor</span>
+                                <p>
+                                    Michelle guides our outreach, care, and justice initiatives. Her passion for reconciliation and compassion transforms the way we love our neighbors and support the vulnerable.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=900&q=80" alt="Photo of Youth Pastor">
+                            </div>
+                            <div class="leader-info">
+                                <h3>Marcus Green</h3>
+                                <span class="leader-role">NextGen Pastor</span>
+                                <p>
+                                    Marcus inspires students to lead vibrant lives of faith, guiding them through discipleship programs, mission trips, and creative outreach experiences that ignite passion for Christ.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="leader-card fade-up" data-observe>
+                            <div class="leader-photo">
+                                <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=900&q=80" alt="Photo of Care Pastor">
+                            </div>
+                            <div class="leader-info">
+                                <h3>Dr. Eleanor Williams</h3>
+                                <span class="leader-role">Pastoral Care Director</span>
+                                <p>
+                                    Dr. Williams leads our counseling, hospital, and family care teams with expertise and empathy, ensuring every person receives the support and prayer they need.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section newsletter-section">
+                <div class="newsletter-container">
+                    <div class="newsletter-info fade-up" data-observe>
+                        <span class="section-label">Stay Connected</span>
+                        <h2>Join Our Community Updates</h2>
+                        <p>
+                            Receive inspiring stories, upcoming events, and opportunities to serve delivered straight to your inbox. Stay connected to all that God is doing through Baptist Hill Missionary Baptist Church.
+                        </p>
+                    </div>
+                    <form class="newsletter-form fade-up" data-observe>
+                        <input type="email" placeholder="Email address" aria-label="Email address">
+                        <button type="button">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+            <section class="section contact-section" id="contact">
+                <div class="container">
+                    <div class="section-header fade-up" data-observe>
+                        <span class="section-label">Contact</span>
+                        <h2 class="section-title">We Look Forward to Connecting with You</h2>
+                        <div class="accent-line"></div>
+                        <p class="section-subtitle">
+                            Reach out with questions, prayer requests, or for more information about upcoming events and ministries. We are here to welcome you and support you every step of the way.
+                        </p>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-card fade-up" data-observe>
+                            <h3>Contact Information</h3>
+                            <div class="contact-list">
+                                <div class="contact-item">
+                                    <div class="contact-icon">☎</div>
+                                    <div class="contact-value">
+                                        <strong>Phone</strong>
+                                        <span>(843) 555-2749</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">✉</div>
+                                    <div class="contact-value">
+                                        <strong>Email</strong>
+                                        <span><a href="mailto:info@baptisthillchurch.org">info@baptisthillchurch.org</a></span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">⌂</div>
+                                    <div class="contact-value">
+                                        <strong>Location</strong>
+                                        <span>123 Baptist Hill Road, Charleston, SC 29455</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">🌐</div>
+                                    <div class="contact-value">
+                                        <strong>Website</strong>
+                                        <span><a href="https://baptisthillchurch.org" target="_blank" rel="noopener">baptisthillchurch.org</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>
+                                Office Hours: Monday – Thursday • 9:00 AM – 4:30 PM | Friday • 9:00 AM – 12:30 PM
+                            </p>
+                            <p>
+                                Follow us on social media for updates, devotionals, and encouragement throughout the week.
+                            </p>
+                            <div class="floating-contact">
+                                <a href="https://www.facebook.com" aria-label="Facebook">f</a>
+                                <a href="https://www.instagram.com" aria-label="Instagram">⌁</a>
+                                <a href="https://www.youtube.com" aria-label="YouTube">▶</a>
+                            </div>
+                        </div>
+                        <div class="map-wrapper fade-up" data-observe>
+                            <iframe title="Google Map showing Baptist Hill Missionary Baptist Church" src="https://maps.google.com/maps?q=Baptist%20Hill%20Missionary%20Baptist%20Church&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+                            <div class="map-overlay">
+                                <h4>Plan Your Visit</h4>
+                                <p>
+                                    There is ample parking on-site with designated spaces for guests, seniors, and families. Our hospitality team will greet you at the entrance and help you find your way around the campus.
+                                </p>
+                                <p>
+                                    Need assistance before you arrive? Call our office or send us an email—we would love to help you prepare for your first visit to Baptist Hill Missionary Baptist Church.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-about">
+                    <h3>Baptist Hill Missionary Baptist Church</h3>
+                    <p>
+                        Rooted in Scripture and empowered by the Holy Spirit, we are devoted to loving God, loving people, and transforming communities. Join us for worship, fellowship, and the joy of living in Christ.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="#hero">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#ministries">Ministries</a>
+                    <a href="#community">Community</a>
+                    <a href="#leadership">Leadership</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <span>Email: <a href="mailto:info@baptisthillchurch.org">info@baptisthillchurch.org</a></span>
+                    <span>Phone: (843) 555-2749</span>
+                    <span>123 Baptist Hill Road, Charleston, SC 29455</span>
+                </div>
+                <div class="footer-visit">
+                    <h3>Visit Us</h3>
+                    <p>
+                        Sunday Worship • 10:30 AM<br>
+                        Midweek Worship • Wednesdays 7:00 PM<br>
+                        Prayer & Care • By Appointment
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © <span id="year"></span> Baptist Hill Missionary Baptist Church. All Rights Reserved.
+            </div>
+        </footer>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+    </div>
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelectorAll('[data-nav-link]');
+        const backToTopButton = document.getElementById('backToTop');
+        const observerTargets = document.querySelectorAll('[data-observe]');
+        const yearElement = document.getElementById('year');
+
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.2,
+        });
+
+        observerTargets.forEach((target) => {
+            observer.observe(target);
+        });
+
+        const activateNavLink = () => {
+            const scrollPosition = window.scrollY + 90;
+            navLinks.forEach((link) => {
+                const sectionId = link.getAttribute('href');
+                const sectionElement = document.querySelector(sectionId);
+                if (!sectionElement) {
+                    return;
+                }
+                const sectionTop = sectionElement.offsetTop;
+                const sectionHeight = sectionElement.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach((nav) => nav.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        };
+
+        activateNavLink();
+        window.addEventListener('scroll', activateNavLink);
+
+        menuToggle.addEventListener('click', () => {
+            const isActive = mobileMenu.classList.toggle('active');
+            mobileMenu.setAttribute('aria-hidden', !isActive);
+        });
+
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target.tagName === 'A') {
+                mobileMenu.classList.remove('active');
+                mobileMenu.setAttribute('aria-hidden', true);
+            }
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth',
+            });
+        });
+
+        const prayerButton = document.querySelector('.prayer-card button');
+        const prayerTextarea = document.getElementById('prayerRequest');
+
+        if (prayerButton && prayerTextarea) {
+            prayerButton.addEventListener('click', () => {
+                const value = prayerTextarea.value.trim();
+                if (value.length === 0) {
+                    prayerTextarea.classList.add('shake');
+                    setTimeout(() => {
+                        prayerTextarea.classList.remove('shake');
+                    }, 600);
+                    return;
+                }
+                prayerTextarea.value = '';
+                prayerTextarea.placeholder = 'Thank you! Our prayer team has received your request.';
+                prayerButton.textContent = 'Prayer Submitted';
+                prayerButton.setAttribute('disabled', true);
+                setTimeout(() => {
+                    prayerTextarea.placeholder = 'Share how we can pray for you...';
+                    prayerButton.textContent = 'Send Another Request';
+                    prayerButton.removeAttribute('disabled');
+                }, 4000);
+            });
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinks.forEach((nav) => nav.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            hero.addEventListener('mousemove', (event) => {
+                const { clientX, clientY } = event;
+                const { offsetWidth, offsetHeight } = hero;
+                const moveX = ((clientX / offsetWidth) - 0.5) * 10;
+                const moveY = ((clientY / offsetHeight) - 0.5) * 10;
+                hero.style.setProperty('--hero-tilt-x', `${moveY}px`);
+                hero.style.setProperty('--hero-tilt-y', `${moveX}px`);
+            });
+        }
+
+        document.addEventListener('keyup', (event) => {
+            if (event.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                mobileMenu.setAttribute('aria-hidden', true);
+            }
+        });
+
+        const scheduleItems = document.querySelectorAll('.schedule-item');
+        scheduleItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 100}ms`;
+            item.classList.add('fade-up');
+            observer.observe(item);
+        });
+
+        const newsletterButton = document.querySelector('.newsletter-form button');
+        const newsletterInput = document.querySelector('.newsletter-form input');
+
+        if (newsletterButton && newsletterInput) {
+            newsletterButton.addEventListener('click', () => {
+                const email = newsletterInput.value.trim();
+                if (email.includes('@')) {
+                    newsletterInput.value = '';
+                    newsletterInput.placeholder = 'Thank you for subscribing!';
+                    newsletterButton.textContent = 'Subscribed';
+                    newsletterButton.disabled = true;
+                    setTimeout(() => {
+                        newsletterInput.placeholder = 'Email address';
+                        newsletterButton.textContent = 'Subscribe';
+                        newsletterButton.disabled = false;
+                    }, 4000);
+                } else {
+                    newsletterInput.classList.add('shake');
+                    setTimeout(() => {
+                        newsletterInput.classList.remove('shake');
+                    }, 600);
+                }
+            });
+        }
+
+        const fadeStyles = document.createElement('style');
+        fadeStyles.textContent = `
+            .shake {
+                animation: shake 0.6s ease;
+            }
+
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                20% { transform: translateX(-6px); }
+                40% { transform: translateX(6px); }
+                60% { transform: translateX(-4px); }
+                80% { transform: translateX(4px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(fadeStyles);
+    </script>
+</body>
+</html>
